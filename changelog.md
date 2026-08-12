@@ -2,6 +2,7 @@
 
 ## Unreleased
 <!-- Add all new changes here. They will be moved under a version at release -->
+* `NEW` Add native Windows ARM64 build, test, and release packaging.
 
 ## 3.19.0
 `2026-08-08`
