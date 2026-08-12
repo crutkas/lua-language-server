@@ -19,6 +19,13 @@ local includeCodeFormat = true
 
 require "make.detect_platform"
 
+local windowsArm64 = lm.platform == "win32-arm64"
+if windowsArm64 then
+    lm:conf {
+        crt = "static",
+    }
+end
+
 lm:import "3rd/bee.lua/make.lua"
 lm:import "make/code_format.lua"
 
@@ -72,10 +79,12 @@ lm:copy "copy_bootstrap" {
     outputs = "bin/main.lua",
 }
 
-lm:msvc_copydll 'copy_vcrt' {
-    type = "vcrt",
-    outputs = "bin",
-}
+if not windowsArm64 then
+    lm:msvc_copydll 'copy_vcrt' {
+        type = "vcrt",
+        outputs = "bin",
+    }
+end
 
 lm:phony "all" {
     deps = {
@@ -85,7 +94,7 @@ lm:phony "all" {
     },
     windows = {
         deps = {
-            "copy_vcrt"
+            not windowsArm64 and "copy_vcrt" or nil,
         }
     }
 }
